@@ -1,0 +1,39 @@
+# dependencies
+node_modules/
+
+# database
+urls.db
+urls.db-wal
+urls.db-shm
+
+# output
+out/
+dist/
+*.tgz
+
+# environment
+.env
+.env.*.local
+
+# logs
+logs/
+*.log
+
+# caches
+.eslintcache
+.cache
+*.tsbuildinfo
+
+# editors & IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# os
+.DS_Store
+Thumbs.db
+
+# coverage
+coverage/
+*.lcov

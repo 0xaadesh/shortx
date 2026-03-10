@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>shortx — dashboard</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="dashboard">
+    <div class="dashboard-header">
+      <h1>shortx</h1>
+      <button class="btn-logout" id="btn-logout">Logout</button>
+    </div>
+
+    <!-- Create Link -->
+    <div class="create-section">
+      <h2>Create New Link</h2>
+      <div class="create-form">
+        <div class="form-group">
+          <label for="original-url">Destination URL</label>
+          <input type="url" id="original-url" placeholder="https://example.com/long-url" required>
+        </div>
+        <div class="form-group">
+          <label for="custom-code">Custom Code (optional)</label>
+          <input type="text" id="custom-code" placeholder="my-link">
+        </div>
+        <div class="form-group">
+          <label for="expires-at">Expiration (optional)</label>
+          <input type="datetime-local" id="expires-at">
+        </div>
+        <button class="btn-create" id="btn-create">Create</button>
+      </div>
+      <div class="create-result" id="create-result">
+        <span>Created: <a id="result-link" href="#" target="_blank"></a></span>
+        <button class="btn-copy" id="btn-copy-result">Copy</button>
+      </div>
+    </div>
+
+    <!-- Links Table (desktop) -->
+    <div class="links-section">
+      <h2>Your Links</h2>
+      <div class="links-table-wrapper">
+        <table class="links-table">
+          <thead>
+            <tr>
+              <th>Short Link</th>
+              <th>Destination</th>
+              <th>Created</th>
+              <th>Clicks</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="links-body"></tbody>
+        </table>
+        <div class="empty-state" id="empty-state" style="display:none">No links yet. Create your first one above.</div>
+      </div>
+
+      <!-- Cards view (mobile) -->
+      <div class="cards-view" id="cards-view"></div>
+    </div>
+  </div>
+
+  <!-- Edit Modal -->
+  <div class="modal-overlay" id="edit-modal">
+    <div class="modal">
+      <h2>Edit Link</h2>
+      <input type="hidden" id="edit-code">
+      <div class="form-group">
+        <label for="edit-url">Destination URL</label>
+        <input type="url" id="edit-url">
+      </div>
+      <div class="form-group">
+        <label for="edit-expires">Expiration</label>
+        <input type="datetime-local" id="edit-expires">
+      </div>
+      <div class="form-group">
+        <label for="edit-active">Status</label>
+        <select id="edit-active">
+          <option value="1">Active</option>
+          <option value="0">Revoked</option>
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-cancel" id="btn-cancel-edit">Cancel</button>
+        <button class="btn-save" id="btn-save-edit">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
